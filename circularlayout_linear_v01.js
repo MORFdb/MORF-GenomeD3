@@ -150,7 +150,19 @@ function linearChromosome(layout) {
         .attr('class', "move-cross");
         //    .attr('fill', '#000');
 
-
+    if (!d3.select("#genomed3-attribution")[0][0]){
+        if (d3.select("#plotbody")[0][0]){
+            var location = "#plotbody"
+        } else {
+            var location = this.layout.container
+        }
+        d3.select(location)
+            .append("p")
+            .attr("id","genomed3-attribution")
+            .attr("class","text-xs text-gray-500")
+            .html("This genome plot uses a modified version of <a href='https://github.com/brinkmanlab/GenomeD3Plot'>GenomeD3Plot</a>, distributed under the <a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html'>GNU GPL 2.0</a>. Source code available at <a href='https://github.com/MORFdb/MORF-GenomeD3'>MORF GenomeD3</a>.")
+    }
+    
     //===== setup chromosome specific options
     // add each config to an array
     this.configs = [];

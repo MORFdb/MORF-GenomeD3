@@ -330,6 +330,18 @@ function genomeTrack(layout, tracks) {
 	//    this.main.append("g").attr("transform", "matrix(0.7, 0, 0, 0.7, 0, 0)").append("use").attr("xlink:href", "#lollipop");
 	//    this.main.append("g").attr("transform", "translate(100,137)").on("click", function() { console.log("click!");}).append("use").attr("xlink:href", "#lollipop_strand_pos");
 
+	if (!d3.select("#genomed3-attribution")[0][0]){
+        if (d3.select("#plotbody")[0][0]){
+            var location = "#plotbody"
+        } else {
+            var location = this.layout.container
+        }
+        d3.select(location)
+            .append("p")
+            .attr("id","genomed3-attribution")
+            .attr("class","text-xs text-gray-500")
+            .html("This genome plot uses a modified version of <a href='https://github.com/brinkmanlab/GenomeD3Plot'>GenomeD3Plot</a>, distributed under the <a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html'>GNU GPL 2.0</a>. Source code available at <a href='https://github.com/MORFdb/MORF-GenomeD3'>MORF GenomeD3</a>.")
+    }
 }
 
 // We can't display all track types, or some don't
